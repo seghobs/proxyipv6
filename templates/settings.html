@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Ayarlar - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Ayarlar{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-user-cog"></i> Kullanıcı Ayarları</span>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Kullanıcı Adı</label>
+                    <input type="text" class="form-control" id="currentUsername" readonly>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">E-posta</label>
+                    <input type="email" class="form-control" id="currentEmail">
+                </div>
+                <button class="btn btn-accent" onclick="updateProfile()">
+                    <i class="fas fa-save"></i> Profili Güncelle
+                </button>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <span><i class="fas fa-lock"></i> Şifre Değiştir</span>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Mevcut Şifre</label>
+                    <input type="password" class="form-control" id="currentPassword">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Yeni Şifre</label>
+                    <input type="password" class="form-control" id="newPassword">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Yeni Şifre (Tekrar)</label>
+                    <input type="password" class="form-control" id="confirmPassword">
+                </div>
+                <button class="btn btn-accent" onclick="changePassword()">
+                    <i class="fas fa-key"></i> Şifreyi Değiştir
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-server"></i> Sistem Ayarları</span>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="autoHealthCheck">
+                        <label class="form-check-label">Otomatik Sağlık Kontrolü</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Kontrol Aralığı (saniye)</label>
+                    <input type="number" class="form-control" id="healthInterval" value="300" min="60">
+                </div>
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="autoBackup">
+                        <label class="form-check-label">Otomatik Yedekleme</label>
+                    </div>
+                </div>
+                <button class="btn btn-accent" onclick="saveSettings()">
+                    <i class="fas fa-save"></i> Ayarları Kaydet
+                </button>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <span><i class="fas fa-tools"></i> Sistem İşlemleri</span>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-accent" onclick="reloadServices()">
+                        <i class="fas fa-sync"></i> Servisleri Yeniden Başlat
+                    </button>
+                    <button class="btn btn-outline-accent" onclick="clearAllLogs()">
+                        <i class="fas fa-broom"></i> Tüm Logları Temizle
+                    </button>
+                    <button class="btn btn-outline-accent" onclick="cleanupAll()">
+                        <i class="fas fa-trash"></i> Tüm Proxy'leri Temizle
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <span><i class="fas fa-info-circle"></i> Sistem Bilgisi</span>
+            </div>
+            <div class="card-body" id="systemInfo">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-accent" role="status"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}

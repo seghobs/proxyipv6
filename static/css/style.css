@@ -1,0 +1,1378 @@
+/* IPv6 Proxy Manager - Ana Stil Dosyası */
+
+:root {
+    --bg-dark: #0f1419;
+    --bg-card: #15202b;
+    --bg-input: #192734;
+    --accent: #00d4ff;
+    --accent-hover: #00a3cc;
+    --success: #a535da;
+    --danger: #095b81;
+    --warning: #3616c2;
+    --text-primary: #fff;
+    --text-secondary: #8899a6;
+    --border: #38444d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1a2c38 0%, #0f1419 100%);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 1.8rem;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent);
+}
+
+.nav-link i {
+    width: 20px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.user-info i {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 260px;
+    padding: 30px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* Stat Cards */
+.stat-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.stat-icon.blue {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--accent);
+}
+
+.stat-icon.green {
+    background: rgba(0, 186, 103, 0.15);
+    color: var(--success);
+}
+
+.stat-icon.red {
+    background: rgba(232, 69, 69, 0.15);
+    color: var(--danger);
+}
+
+.stat-icon.yellow {
+    background: rgba(255, 173, 31, 0.15);
+    color: var(--warning);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--accent);
+}
+
+.card-body {
+    padding: 24px;
+    color: var(--text-primary);
+}
+
+.card-body p {
+    color: var(--accent) !important;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.card-body p strong {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+.card-body label {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.card-footer {
+    background: transparent;
+    border-top: 1px solid var(--border);
+    padding: 15px 24px;
+}
+
+/* ============================================
+   BUTTON SYSTEM — Tema Uyumlu
+   Tüm butonlar aynı tasarım dilini kullanır
+   ============================================ */
+
+/* Ana buton (birincil aksiyon) */
+.btn-accent,
+.btn-primary {
+    background: var(--accent) !important;
+    color: #000 !important;
+    border: none !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-accent:hover,
+.btn-accent:focus,
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--accent-hover) !important;
+    transform: translateY(-2px);
+    color: #000 !important;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.btn-accent:active,
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Outline buton (ikincil aksiyon) */
+.btn-outline-accent,
+.btn-outline-primary {
+    background: transparent !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline-accent:hover,
+.btn-outline-accent:focus,
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+    background: rgba(0, 212, 255, 0.15) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.15);
+}
+
+/* İptal / Geri buton */
+.btn-secondary {
+    background: var(--bg-input) !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+    background: var(--border) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--text-secondary) !important;
+    transform: translateY(-2px);
+}
+
+.btn-outline-secondary {
+    background: transparent !important;
+    color: var(--text-secondary) !important;
+    border: 1px solid var(--border) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    background: rgba(136, 153, 166, 0.1) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    transform: translateY(-2px);
+}
+
+/* Tehlike / Silme buton */
+.btn-danger {
+    background: rgba(232, 69, 69, 0.2) !important;
+    color: var(--danger) !important;
+    border: 1px solid var(--danger) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-danger:hover,
+.btn-danger:focus {
+    background: rgba(232, 69, 69, 0.35) !important;
+    color: var(--danger) !important;
+    border-color: var(--danger) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(232, 69, 69, 0.2);
+}
+
+.btn-outline-danger {
+    background: transparent !important;
+    color: var(--danger) !important;
+    border: 1px solid rgba(232, 69, 69, 0.4) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus {
+    background: rgba(232, 69, 69, 0.15) !important;
+    color: var(--danger) !important;
+    border-color: var(--danger) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(232, 69, 69, 0.15);
+}
+
+/* Uyarı buton */
+.btn-warning,
+.btn-outline-warning {
+    background: transparent !important;
+    color: var(--warning) !important;
+    border: 1px solid rgba(255, 173, 31, 0.4) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-outline-warning:hover,
+.btn-outline-warning:focus {
+    background: rgba(255, 173, 31, 0.15) !important;
+    color: var(--warning) !important;
+    border-color: var(--warning) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 173, 31, 0.15);
+}
+
+/* Başarı buton */
+.btn-success,
+.btn-outline-success {
+    background: transparent !important;
+    color: var(--success) !important;
+    border: 1px solid rgba(0, 186, 103, 0.4) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-outline-success:hover,
+.btn-outline-success:focus {
+    background: rgba(0, 186, 103, 0.15) !important;
+    color: var(--success) !important;
+    border-color: var(--success) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 186, 103, 0.15);
+}
+
+/* Info buton */
+.btn-info,
+.btn-outline-info {
+    background: transparent !important;
+    color: var(--accent) !important;
+    border: 1px solid rgba(0, 212, 255, 0.4) !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-info:hover,
+.btn-info:focus,
+.btn-outline-info:hover,
+.btn-outline-info:focus {
+    background: rgba(0, 212, 255, 0.15) !important;
+    color: var(--accent) !important;
+    border-color: var(--accent) !important;
+    transform: translateY(-2px);
+}
+
+/* Tüm butonlara ortak özellikler */
+.btn {
+    letter-spacing: 0.3px;
+}
+
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.5 !important;
+    transform: none !important;
+    box-shadow: none !important;
+    cursor: not-allowed;
+}
+
+/* Küçük buton boyutları */
+.btn-sm {
+    padding: 6px 14px !important;
+    font-size: 0.8rem !important;
+    border-radius: 8px !important;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--bg-input);
+    border-color: var(--accent);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.25);
+}
+
+.form-label {
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-check-input {
+    background-color: var(--bg-input);
+    border-color: var(--border);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.form-switch .form-check-input {
+    width: 3em;
+    height: 1.5em;
+}
+
+/* Tables */
+.table {
+    color: var(--text-primary);
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border);
+    margin-bottom: 0 !important;
+}
+
+.table thead th {
+    border: none !important;
+    border-bottom: 2px solid var(--accent) !important;
+    color: var(--accent) !important;
+    font-weight: 600;
+    padding: 16px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: transparent !important;
+}
+
+.table tbody tr:nth-child(odd) {
+    background: var(--bg-dark) !important;
+}
+
+.table tbody tr:nth-child(even) {
+    background: var(--bg-card) !important;
+}
+
+.table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.2) 0%, transparent 100%) !important;
+    border-left: 3px solid var(--accent);
+}
+
+.table tbody td {
+    border-color: var(--border) !important;
+    padding: 14px 16px;
+    vertical-align: middle;
+    color: var(--text-primary) !important;
+    background: transparent !important;
+}
+
+.table tbody tr:hover td {
+    color: var(--accent) !important;
+}
+
+.table code {
+    background: var(--bg-input) !important;
+    color: var(--accent) !important;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+}
+
+.table-responsive {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-card);
+}
+
+/* Badges */
+.badge {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 6px;
+}
+
+.badge.bg-primary {
+    background: linear-gradient(135deg, var(--accent), #0099cc) !important;
+    color: #000 !important;
+}
+
+.badge.bg-info {
+    background: rgba(0, 212, 255, 0.2) !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent);
+}
+
+.badge-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-active {
+    background: rgba(0, 186, 103, 0.3) !important;
+    color: var(--success) !important;
+    border: 1px solid var(--success);
+}
+
+.badge-stopped {
+    background: rgba(232, 69, 69, 0.3) !important;
+    color: var(--danger) !important;
+    border: 1px solid var(--danger);
+}
+
+.badge-healthy {
+    background: rgba(0, 186, 103, 0.3) !important;
+    color: var(--success) !important;
+    border: 1px solid var(--success);
+}
+
+.badge-unhealthy {
+    background: rgba(232, 69, 69, 0.3) !important;
+    color: var(--danger) !important;
+    border: 1px solid var(--danger);
+}
+
+.badge-unknown {
+    background: rgba(255, 173, 31, 0.3) !important;
+    color: var(--warning) !important;
+    border: 1px solid var(--warning);
+}
+
+/* Modals */
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    color: var(--accent);
+    padding: 20px 24px;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 24px;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Toast */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Live Indicator */
+.live-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--success);
+    font-size: 0.9rem;
+}
+
+.live-indicator::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 1.5s ease infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* Action Buttons */
+.action-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.action-btn.edit {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--accent);
+}
+
+.action-btn.delete {
+    background: rgba(232, 69, 69, 0.15);
+    color: var(--danger);
+}
+
+.action-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Auth Container */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f1419 0%, #1a2c38 100%);
+}
+
+.auth-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo i {
+    font-size: 3rem;
+    color: var(--accent);
+}
+
+.auth-logo h2 {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.input-group-text {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--accent);
+}
+
+/* Spinner */
+.spinner-border {
+    color: var(--accent);
+}
+
+/* Pagination */
+.pagination {
+    margin: 0;
+}
+
+.pagination .page-link {
+    background: var(--bg-input);
+    border-color: var(--border);
+    color: var(--text-primary);
+}
+
+.pagination .page-link:hover {
+    background: var(--accent);
+    color: #000;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+}
+
+/* Nav Tabs */
+.nav-tabs {
+    border-bottom-color: var(--border);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-secondary);
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 12px 20px;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--accent);
+    border-color: transparent;
+    background: transparent;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--accent);
+    background: transparent;
+    border-bottom-color: var(--accent);
+}
+
+/* Alerts */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.alert-danger {
+    background: rgba(232, 69, 69, 0.2);
+    color: var(--danger);
+}
+
+.alert-success {
+    background: rgba(0, 186, 103, 0.2);
+    color: var(--success);
+}
+
+.alert-warning {
+    background: rgba(255, 173, 31, 0.2);
+    color: var(--warning);
+}
+
+.alert-info {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--accent);
+}
+
+/* Text Utilities */
+.text-accent {
+    color: var(--accent) !important;
+}
+
+.text-success {
+    color: var(--success) !important;
+}
+
+.text-danger {
+    color: var(--danger) !important;
+}
+
+.text-warning {
+    color: var(--warning) !important;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ============================================
+   MOBILE MENU & OVERLAY
+   ============================================ */
+
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1100;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--accent);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-btn:hover {
+    background: var(--accent);
+    color: #000;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.sidebar-close-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-close-btn:hover {
+    background: rgba(232, 69, 69, 0.2);
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ============================================
+   RESPONSIVE — TABLET (1024px ve altı)
+   ============================================ */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+    }
+    
+    .main-content {
+        margin-left: 220px;
+        padding: 20px;
+    }
+    
+    .stat-value {
+        font-size: 1.6rem;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .nav-link {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .logo {
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — KÜÇÜK TABLET (768px ve altı)
+   ============================================ */
+@media (max-width: 768px) {
+    /* Hamburger menü göster */
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    .sidebar-close-btn {
+        display: flex;
+    }
+    
+    /* Sidebar: slide-in drawer */
+    .sidebar {
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: none;
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 5px 0 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    /* Ana içerik tam genişlik */
+    .main-content {
+        margin-left: 0;
+        padding: 70px 16px 16px 16px;
+    }
+    
+    /* Sayfa başlığı dikey */
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .page-title {
+        font-size: 1.4rem;
+    }
+    
+    .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 8px;
+    }
+    
+    .header-actions .btn {
+        font-size: 0.8rem;
+        padding: 8px 14px !important;
+    }
+    
+    /* İstatistik kartları 2 sütun */
+    .stat-card {
+        padding: 16px;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .stat-label {
+        font-size: 0.8rem;
+    }
+    
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    
+    /* Kartlar */
+    .card {
+        border-radius: 12px;
+        margin-bottom: 16px;
+    }
+    
+    .card-header {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+    }
+    
+    .card-body {
+        padding: 16px;
+    }
+    
+    .card-footer {
+        padding: 12px 16px;
+    }
+    
+    /* Tablo responsive */
+    .table thead th {
+        padding: 10px 8px;
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .table tbody td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+    
+    /* Modal responsive */
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    .modal-dialog.modal-lg {
+        max-width: calc(100% - 20px);
+    }
+    
+    .modal-header {
+        padding: 16px;
+    }
+    
+    .modal-body {
+        padding: 16px;
+    }
+    
+    .modal-footer {
+        padding: 16px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .modal-footer .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    /* Form responsive */
+    .form-control,
+    .form-select {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+    
+    /* Toast mobilde geniş */
+    .toast-container {
+        left: 16px;
+        right: 16px;
+        top: 70px;
+    }
+    
+    .toast {
+        width: 100%;
+    }
+    
+    /* Auth sayfası */
+    .auth-card {
+        margin: 16px;
+        padding: 30px 24px;
+        max-width: 100%;
+    }
+    
+    /* Live indicator küçült */
+    .live-indicator {
+        font-size: 0.8rem;
+    }
+    
+    /* Pagination */
+    .pagination .page-link {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    /* Card footer d-flex yığın */
+    .card-footer .d-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .card-footer .d-flex > div {
+        width: 100%;
+    }
+    
+    /* Filtre/arama arası boşluk */
+    .card-header .d-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .card-header .d-flex .d-flex {
+        flex-wrap: wrap;
+    }
+    
+    .card-header .input-group {
+        max-width: 100% !important;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — TELEFON (576px ve altı)
+   ============================================ */
+@media (max-width: 576px) {
+    .main-content {
+        padding: 65px 12px 12px 12px;
+    }
+    
+    .page-title {
+        font-size: 1.2rem;
+    }
+    
+    /* İstatistik kartları tek sütun */
+    .row .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    
+    .stat-card {
+        padding: 14px;
+    }
+    
+    .stat-value {
+        font-size: 1.3rem;
+    }
+    
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+        border-radius: 10px;
+        margin-bottom: 8px;
+    }
+    
+    /* Butonlar küçült */
+    .header-actions .btn {
+        font-size: 0.75rem;
+        padding: 6px 10px !important;
+    }
+    
+    .header-actions .btn i {
+        margin-right: 2px;
+    }
+    
+    /* Row içindeki sütunlar tek sütun */
+    .row .col-md-6,
+    .row .col-md-4,
+    .row .col-md-8 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    /* Tablo — yatay kaydırma */
+    .table-responsive {
+        border-radius: 10px;
+    }
+    
+    .table thead th {
+        white-space: nowrap;
+        padding: 8px 6px;
+        font-size: 0.65rem;
+    }
+    
+    .table tbody td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+    
+    /* Badge küçült */
+    .badge {
+        font-size: 0.6rem;
+        padding: 3px 6px;
+    }
+    
+    .badge-status {
+        font-size: 0.65rem;
+        padding: 4px 8px;
+    }
+    
+    /* Modal tam ekran */
+    .modal-dialog {
+        margin: 5px;
+    }
+    
+    .modal-content {
+        border-radius: 12px;
+    }
+    
+    .modal-header {
+        padding: 14px;
+    }
+    
+    .modal-body {
+        padding: 14px;
+    }
+    
+    .modal-body .row .col-md-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    /* Auth card */
+    .auth-card {
+        margin: 10px;
+        padding: 24px 18px;
+    }
+    
+    .auth-logo h2 {
+        font-size: 1.3rem;
+    }
+    
+    .auth-logo i {
+        font-size: 2.5rem;
+    }
+    
+    /* Action butonları */
+    .action-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+    }
+    
+    /* Tabs */
+    .nav-tabs .nav-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    /* Footer butonlar tam genişlik */
+    .card-footer .btn {
+        width: 100%;
+        margin-bottom: 4px;
+    }
+    
+    /* Sidebar drawer küçük ekran */
+    .sidebar {
+        width: 260px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE — KÜÇÜK TELEFON (400px ve altı)
+   ============================================ */
+@media (max-width: 400px) {
+    .main-content {
+        padding: 60px 8px 8px 8px;
+    }
+    
+    .row .col-md-3 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+    
+    .stat-card {
+        padding: 12px;
+    }
+    
+    .stat-value {
+        font-size: 1.1rem;
+    }
+    
+    .stat-label {
+        font-size: 0.7rem;
+    }
+    
+    .page-title {
+        font-size: 1.1rem;
+    }
+    
+    .header-actions .btn {
+        font-size: 0.7rem;
+        padding: 5px 8px !important;
+    }
+    
+    .sidebar {
+        width: 240px;
+    }
+    
+    .card-header {
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+    
+    .card-body {
+        padding: 12px;
+    }
+}

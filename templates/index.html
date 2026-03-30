@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}IPv6 Proxy Manager - Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block header_actions %}
+<button class="btn btn-accent" onclick="openModal('generateModal')">
+    <i class="fas fa-plus"></i> Yeni Proxy
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card" id="stat-total">
+            <div class="stat-icon blue"><i class="fas fa-server"></i></div>
+            <div class="stat-value">0</div>
+            <div class="stat-label">Toplam Proxy</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" id="stat-active">
+            <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-value">0</div>
+            <div class="stat-label">Aktif Proxy</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" id="stat-healthy">
+            <div class="stat-icon yellow"><i class="fas fa-heartbeat"></i></div>
+            <div class="stat-value">0</div>
+            <div class="stat-label">Sağlıklı</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" id="stat-requests">
+            <div class="stat-icon red"><i class="fas fa-exchange-alt"></i></div>
+            <div class="stat-value">0</div>
+            <div class="stat-label">İstekler</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-network-wired"></i> IPv6 Durumu</span>
+            </div>
+            <div class="card-body" id="ipv6-status">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-accent" role="status">
+                        <span class="visually-hidden">Yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-bell"></i> Bildirimler</span>
+            </div>
+            <div class="card-body" id="notifications">
+                <div class="text-center py-4 text-muted">
+                    Bildirim yok
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-history"></i> Son Aktiviteler</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Zaman</th>
+                                <th>Seviye</th>
+                                <th>Modül</th>
+                                <th>Mesaj</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-activity">
+                            <tr>
+                                <td colspan="4" class="text-center py-4">
+                                    <div class="spinner-border text-accent" role="status"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="generateModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-plus-circle"></i> Proxy Üret</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Proxy Sayısı</label>
+                        <input type="number" class="form-control" id="proxyCount" value="100" min="1" max="10000">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Başlangıç Portu</label>
+                        <input type="number" class="form-control" id="portStart" value="3128">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Proxy Tipi</label>
+                        <select class="form-select" id="proxyType">
+                            <option value="http">HTTP Proxy</option>
+                            <option value="socks5">SOCKS5 Proxy</option>
+                            <option value="squid">Squid Proxy</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Subnet</label>
+                        <select class="form-select" id="subnetIndex">
+                            <option value="0">Subnet 1</option>
+                            <option value="1">Subnet 2</option>
+                            <option value="2">Subnet 3</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="enableAuth">
+                    <label class="form-check-label">Kullanıcı Adı/Şifre Ekle</label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-accent" onclick="generateProxies()">
+                    <i class="fas fa-rocket"></i> Üret
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/proxy.js') }}"></script>
+{% endblock %}

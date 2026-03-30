@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Loglar - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Loglar{% endblock %}
+
+{% block header_actions %}
+<button class="btn btn-outline-accent" onclick="exportLogs()">
+    <i class="fas fa-download"></i> Dışa Aktar
+</button>
+<button class="btn btn-outline-accent" onclick="clearLogs()">
+    <i class="fas fa-trash"></i> Temizle
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-file-alt"></i></div>
+            <div class="stat-value" id="totalLogs">0</div>
+            <div class="stat-label">Toplam Log</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon red"><i class="fas fa-exclamation-circle"></i></div>
+            <div class="stat-value" id="errorCount">0</div>
+            <div class="stat-label">Hatalar</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon yellow"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="stat-value" id="warningCount">0</div>
+            <div class="stat-label">Uyarılar</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-info-circle"></i></div>
+            <div class="stat-value" id="infoCount">0</div>
+            <div class="stat-label">Bilgi</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-file-alt"></i> Log Kayıtları</span>
+            <div class="d-flex gap-2">
+                <input type="text" class="form-control form-control-sm" id="searchLog" placeholder="Ara..." style="width: 200px;">
+                <select class="form-select form-select-sm" style="width: auto;" id="filterLevel" onchange="loadLogs()">
+                    <option value="">Tüm Seviyeler</option>
+                    <option value="ERROR">Hata</option>
+                    <option value="WARNING">Uyarı</option>
+                    <option value="INFO">Bilgi</option>
+                    <option value="DEBUG">Debug</option>
+                </select>
+                <select class="form-select form-select-sm" style="width: auto;" id="filterModule" onchange="loadLogs()">
+                    <option value="">Tüm Modüller</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Zaman</th>
+                        <th>Seviye</th>
+                        <th>Modül</th>
+                        <th>Mesaj</th>
+                        <th>IP</th>
+                        <th>Detay</th>
+                    </tr>
+                </thead>
+                <tbody id="logTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="spinner-border text-accent" role="status"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center">
+            <div id="logInfo" class="text-muted small"></div>
+            <div id="pagination"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="logDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-info-circle"></i> Log Detayı</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="logDetailContent">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/logs.js') }}"></script>
+{% endblock %}

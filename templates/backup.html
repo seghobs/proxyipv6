@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Yedekleme - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Yedekleme{% endblock %}
+
+{% block header_actions %}
+<button class="btn btn-accent" onclick="createBackup()">
+    <i class="fas fa-plus"></i> Yeni Yedek
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-save"></i> Yedekler</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Dosya</th>
+                                <th>Boyut</th>
+                                <th>Tarih</th>
+                                <th>Açıklama</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody id="backupTableBody">
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    <div class="spinner-border text-accent" role="status"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-cog"></i> Yedekleme Ayarları</span>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="autoBackupEnabled">
+                        <label class="form-check-label">Otomatik Yedekleme</label>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Yedekleme Aralığı</label>
+                    <select class="form-select" id="backupInterval">
+                        <option value="3600">Her Saat</option>
+                        <option value="86400" selected>Günlük</option>
+                        <option value="604800">Haftalık</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Saklama Süresi (Gün)</label>
+                    <input type="number" class="form-control" id="retentionDays" value="30" min="1">
+                </div>
+                <button class="btn btn-accent w-100" onclick="saveBackupSettings()">
+                    <i class="fas fa-save"></i> Ayarları Kaydet
+                </button>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <span><i class="fas fa-trash"></i> Temizlik</span>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Eski yedekleri otomatik temizle</p>
+                <button class="btn btn-outline-accent w-100" onclick="cleanupOldBackups()">
+                    <i class="fas fa-broom"></i> Eski Yedekleri Temizle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/backup.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Kara Liste - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Kara Liste{% endblock %}
+
+{% block header_actions %}
+<button class="btn btn-accent" onclick="openModal('addBlacklistModal')">
+    <i class="fas fa-plus"></i> IP Ekle
+</button>
+<button class="btn btn-outline-accent" onclick="openModal('importModal')">
+    <i class="fas fa-upload"></i> İçe Aktar
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-ban"></i> Kara Liste</span>
+            <div class="input-group" style="max-width: 300px;">
+                <input type="text" class="form-control form-control-sm" id="searchIp" placeholder="IP ara...">
+                <button class="btn btn-sm btn-accent" onclick="searchBlacklist()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                        <th>IP Adresi</th>
+                        <th>Sebep</th>
+                        <th>Ekleyen</th>
+                        <th>Tarih</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="blacklistTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="spinner-border text-accent" role="status"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <button class="btn btn-sm btn-outline-accent" onclick="bulkRemove()">
+                    <i class="fas fa-trash"></i> Seçilenleri Sil
+                </button>
+                <button class="btn btn-sm btn-outline-accent" onclick="exportBlacklist()">
+                    <i class="fas fa-download"></i> Dışa Aktar
+                </button>
+            </div>
+            <div id="pagination"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="addBlacklistModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-ban"></i> IP Kara Listeye Ekle</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">IP Adresi</label>
+                    <input type="text" class="form-control" id="blacklistIp" placeholder="192.168.1.1">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Sebep (Opsiyonel)</label>
+                    <input type="text" class="form-control" id="blacklistReason" placeholder="Spam, saldırı, vb.">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-accent" onclick="addToBlacklist()">
+                    <i class="fas fa-plus"></i> Ekle
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="importModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-upload"></i> Kara Listeye İçe Aktar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label">IP Listesi (Her satıra bir IP)</label>
+                    <textarea class="form-control" id="importIps" rows="10" placeholder="192.168.1.1&#10;10.0.0.1&#10;172.16.0.1"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" class="btn btn-accent" onclick="importBlacklist()">
+                    <i class="fas fa-upload"></i> İçe Aktar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/blacklist.js') }}"></script>
+{% endblock %}

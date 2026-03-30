@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Sağlık Kontrolü - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Sağlık Kontrolü{% endblock %}
+
+{% block header_actions %}
+<button class="btn btn-accent" onclick="runHealthCheck()">
+    <i class="fas fa-heartbeat"></i> Kontrol Et
+</button>
+<button class="btn btn-outline-accent" onclick="toggleAutoCheck()">
+    <i class="fas fa-sync"></i> <span id="autoCheckBtn">Otomatik Başlat</span>
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon blue"><i class="fas fa-server"></i></div>
+            <div class="stat-value" id="totalProxies">0</div>
+            <div class="stat-label">Toplam Proxy</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon green"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-value" id="healthyCount">0</div>
+            <div class="stat-label">Sağlıklı</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon red"><i class="fas fa-times-circle"></i></div>
+            <div class="stat-value" id="unhealthyCount">0</div>
+            <div class="stat-label">Sağlıksız</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon yellow"><i class="fas fa-question-circle"></i></div>
+            <div class="stat-value" id="healthPercentage">0%</div>
+            <div class="stat-label">Sağlık Oranı</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-heartbeat"></i> Sağlık Durumu</span>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" style="width: auto;" id="filterHealth" onchange="loadHealthStatus()">
+                    <option value="">Tümü</option>
+                    <option value="healthy">Sağlıklı</option>
+                    <option value="unhealthy">Sağlıksız</option>
+                    <option value="unknown">Bilinmiyor</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>IPv6 Adres</th>
+                        <th>Port</th>
+                        <th>Durum</th>
+                        <th>Son Kontrol</th>
+                        <th>Gecikme</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="healthTableBody">
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <div class="spinner-border text-accent" role="status"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <span><i class="fas fa-chart-line"></i> Sağlık Geçmişi</span>
+    </div>
+    <div class="card-body">
+        <div id="healthChart" style="height: 300px;">
+            <div class="text-center py-4 text-muted">
+                Grafik yükleniyor...
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/health.js') }}"></script>
+{% endblock %}

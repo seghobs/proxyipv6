@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Raporlar - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Raporlar{% endblock %}
+
+{% block header_actions %}
+<select class="form-select form-select-sm" style="width: auto;" id="reportPeriod" onchange="loadReports()">
+    <option value="7">Son 7 Gün</option>
+    <option value="30">Son 30 Gün</option>
+    <option value="90">Son 90 Gün</option>
+</select>
+<button class="btn btn-outline-accent" onclick="exportReport()">
+    <i class="fas fa-download"></i> Dışa Aktar
+</button>
+{% endblock %}
+
+{% block content %}
+<ul class="nav nav-tabs mb-4" id="reportTabs">
+    <li class="nav-item">
+        <a class="nav-link active" data-bs-toggle="tab" href="#overview">Genel Bakış</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#traffic">Trafik</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#performance">Performans</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" data-bs-toggle="tab" href="#health">Sağlık</a>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="overview">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <span><i class="fas fa-chart-pie"></i> Proxy Dağılımı</span>
+                    </div>
+                    <div class="card-body" id="proxyDistribution">
+                        <div class="text-center py-4 text-muted">Yükleniyor...</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <span><i class="fas fa-chart-bar"></i> Günlük Oluşturma</span>
+                    </div>
+                    <div class="card-body" id="dailyCreation">
+                        <div class="text-center py-4 text-muted">Yükleniyor...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <span><i class="fas fa-table"></i> Özet</span>
+            </div>
+            <div class="card-body">
+                <div class="row" id="summaryStats">
+                    <div class="text-center py-4 text-muted">Yükleniyor...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-pane fade" id="traffic">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-exchange-alt"></i> Trafik İstatistikleri</span>
+            </div>
+            <div class="card-body" id="trafficStats">
+                <div class="text-center py-4 text-muted">Yükleniyor...</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-pane fade" id="performance">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-tachometer-alt"></i> Performans Metrikleri</span>
+            </div>
+            <div class="card-body" id="performanceStats">
+                <div class="text-center py-4 text-muted">Yükleniyor...</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tab-pane fade" id="health">
+        <div class="card">
+            <div class="card-header">
+                <span><i class="fas fa-heartbeat"></i> Sağlık Raporu</span>
+            </div>
+            <div class="card-body" id="healthStats">
+                <div class="text-center py-4 text-muted">Yükleniyor...</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

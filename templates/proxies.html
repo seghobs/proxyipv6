@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Proxy Listesi - IPv6 Proxy Manager{% endblock %}
+{% block page_title %}Proxy Listesi{% endblock %}
+
+{% block header_actions %}
+<button class="btn btn-accent" onclick="openModal('generateModal')">
+    <i class="fas fa-plus"></i> Yeni Proxy
+</button>
+<button class="btn btn-outline-accent" onclick="runSpeedTest()">
+    <i class="fas fa-bolt"></i> Hız Testi
+</button>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-list"></i> Proxy Listesi</span>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" style="width: auto;" id="filterType" onchange="loadProxies()">
+                    <option value="">Tüm Tipler</option>
+                    <option value="http">HTTP</option>
+                    <option value="socks5">SOCKS5</option>
+                    <option value="squid">Squid</option>
+                </select>
+                <select class="form-select form-select-sm" style="width: auto;" id="filterStatus" onchange="loadProxies()">
+                    <option value="">Tüm Durumlar</option>
+                    <option value="active">Aktif</option>
+                    <option value="stopped">Durdurulmuş</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                        <th>ID</th>
+                        <th>IPv6 Adres</th>
+                        <th>Port</th>
+                        <th>Tip</th>
+                        <th>Durum</th>
+                        <th>Sağlık</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="proxyTableBody">
+                    <tr>
+                        <td colspan="8" class="text-center py-4">
+                            <div class="spinner-border text-accent" role="status"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <button class="btn btn-sm btn-outline-accent" onclick="bulkDelete()">
+                    <i class="fas fa-trash"></i> Seçilenleri Sil
+                </button>
+            </div>
+            <div id="pagination"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block modals %}
+{% include 'modals/generate.html' %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/proxy.js') }}"></script>
+{% endblock %}
